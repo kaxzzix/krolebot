@@ -156,6 +156,115 @@
             font-family: "Roboto", sans-serif;
             margin-left: 6px;
         }
+
+        /* Окно настроек группы */
+        .settings-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: #1A2024;
+            z-index: 100;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 20px 20px calc(36px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box;
+            font-family: "Roboto", sans-serif;
+        }
+        .settings-modal.is-open {
+            display: block;
+        }
+        .settings-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .settings-back {
+            background: #212A33;
+            color: #4CB2FF;
+            border: none;
+            border-radius: 10px;
+            height: 40px;
+            padding: 0 14px;
+            font-family: "Roboto", sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .settings-back:active {
+            background: #2A3540;
+        }
+        .settings-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #212A33;
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+        .settings-avatar {
+            width: 56px;
+            height: 56px;
+            min-width: 56px;
+            border-radius: 50%;
+            background-color: #4CB2FF;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .settings-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .settings-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .settings-title {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .settings-id {
+            color: #8E9AA6;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+        .avatar-btn-block {
+            width: 100%;
+            background: #212A33;
+            border: none;
+            border-radius: 10px;
+            min-height: 54px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #4CB2FF;
+            font-family: "Roboto", sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .avatar-btn-block:active {
+            background: #2A3540;
+        }
+        .avatar-status {
+            color: #8E9AA6;
+            font-size: 12px;
+            margin-top: 10px;
+            padding-left: 4px;
+            min-height: 16px;
+        }
     </style>
 </head>
 <body class="background">
@@ -184,6 +293,27 @@
         <div class="chats-list" id="chatsList"></div>
     </div>
 
+    <div class="settings-modal" id="settingsModal" aria-hidden="true">
+        <div class="settings-top">
+            <button type="button" class="settings-back" id="closeSettingsBtn">‹ Назад</button>
+        </div>
+
+        <div class="settings-header">
+            <div class="settings-avatar" id="settingsAvatar"></div>
+            <div class="settings-meta">
+                <div class="settings-title" id="settingsTitle"></div>
+                <div class="settings-id" id="settingsId"></div>
+            </div>
+        </div>
+
+        <button type="button" class="avatar-btn-block" id="changeAvatarBtn">
+            <span>Поменять аватар группы</span>
+            <span class="chat-arrow">›</span>
+        </button>
+        <div class="avatar-status" id="avatarStatus"></div>
+        <input type="file" id="avatarFileInput" accept="image/*" hidden>
+    </div>
+
     <script>
         const tg = window.Telegram && window.Telegram.WebApp;
         if (tg) {
@@ -208,6 +338,7 @@
 
         let chats = [];
         let searchQuery = '';
+        let activeChatIndex = -1;
 
         const params = new URLSearchParams(window.location.search);
         const rawChats = params.get('chats');
@@ -218,25 +349,45 @@
             } catch (e) {}
         }
 
+        function setAvatarContent(container, chat, cleanTitle) {
+            container.innerHTML = '';
+            const fallbackLetter = cleanTitle.slice(0, 1).toUpperCase() || '?';
+            if (chat.avatar) {
+                const img = document.createElement('img');
+                img.src = chat.avatar;
+                img.alt = cleanTitle;
+                img.loading = 'lazy';
+                img.referrerPolicy = 'no-referrer';
+                img.onerror = () => {
+                    container.textContent = fallbackLetter;
+                };
+                container.appendChild(img);
+            } else {
+                container.textContent = fallbackLetter;
+            }
+        }
+
         function renderChats() {
             const list = document.getElementById('chatsList');
             list.innerHTML = '';
 
             const normalizedQuery = searchQuery.trim().toLowerCase();
             const filteredChats = normalizedQuery
-                ? chats.filter((chat) => {
-                    const cleanTitle = stripEmojis(chat.title).toLowerCase();
-                    const rawTitle = String(chat.title || '').toLowerCase();
-                    const idStr = String(chat.id || '').toLowerCase();
-                    return (
-                        cleanTitle.includes(normalizedQuery) ||
-                        rawTitle.includes(normalizedQuery) ||
-                        idStr.includes(normalizedQuery)
-                    );
-                })
-                : chats;
+                ? chats
+                    .map((chat, idx) => ({ chat, idx }))
+                    .filter(({ chat }) => {
+                        const cleanTitle = stripEmojis(chat.title).toLowerCase();
+                        const rawTitle = String(chat.title || '').toLowerCase();
+                        const idStr = String(chat.id || '').toLowerCase();
+                        return (
+                            cleanTitle.includes(normalizedQuery) ||
+                            rawTitle.includes(normalizedQuery) ||
+                            idStr.includes(normalizedQuery)
+                        );
+                    })
+                : chats.map((chat, idx) => ({ chat, idx }));
 
-            filteredChats.forEach((chat) => {
+            filteredChats.forEach(({ chat, idx }) => {
                 const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
 
                 const block = document.createElement('div');
@@ -244,20 +395,7 @@
 
                 const avatar = document.createElement('div');
                 avatar.className = 'chat-avatar';
-                const fallbackLetter = cleanTitle.slice(0, 1).toUpperCase() || '?';
-                if (chat.avatar) {
-                    const img = document.createElement('img');
-                    img.src = chat.avatar;
-                    img.alt = cleanTitle;
-                    img.loading = 'lazy';
-                    img.referrerPolicy = 'no-referrer';
-                    img.onerror = () => {
-                        avatar.textContent = fallbackLetter;
-                    };
-                    avatar.appendChild(img);
-                } else {
-                    avatar.textContent = fallbackLetter;
-                }
+                setAvatarContent(avatar, chat, cleanTitle);
 
                 const info = document.createElement('div');
                 info.className = 'chat-info';
@@ -281,14 +419,102 @@
                 block.appendChild(arrow);
 
                 block.addEventListener('click', () => {
-                    if (tg && tg.showAlert) {
-                        tg.showAlert('Чат: ' + cleanTitle + '\nID: ' + chat.id);
-                    }
+                    openChatSettings(idx);
                 });
 
                 list.appendChild(block);
             });
         }
+
+        const settingsModal = document.getElementById('settingsModal');
+        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
+        const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+        const avatarFileInput = document.getElementById('avatarFileInput');
+        const avatarStatus = document.getElementById('avatarStatus');
+
+        function syncBackButton() {
+            if (!tg || !tg.BackButton) return;
+            if (activeChatIndex >= 0) {
+                tg.BackButton.show();
+            } else {
+                tg.BackButton.hide();
+            }
+        }
+
+        function openChatSettings(idx) {
+            const chat = chats[idx];
+            if (!chat) return;
+            activeChatIndex = idx;
+            const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
+
+            document.getElementById('settingsTitle').textContent = cleanTitle;
+            document.getElementById('settingsId').textContent = chat.id;
+            setAvatarContent(document.getElementById('settingsAvatar'), chat, cleanTitle);
+            avatarStatus.textContent = '';
+
+            settingsModal.classList.add('is-open');
+            settingsModal.setAttribute('aria-hidden', 'false');
+            syncBackButton();
+        }
+
+        function closeChatSettings() {
+            activeChatIndex = -1;
+            settingsModal.classList.remove('is-open');
+            settingsModal.setAttribute('aria-hidden', 'true');
+            syncBackButton();
+        }
+
+        closeSettingsBtn.addEventListener('click', closeChatSettings);
+        if (tg && tg.BackButton) {
+            tg.BackButton.onClick(closeChatSettings);
+        }
+
+        changeAvatarBtn.addEventListener('click', () => {
+            if (activeChatIndex < 0) return;
+            avatarFileInput.value = '';
+            avatarFileInput.click();
+        });
+
+        avatarFileInput.addEventListener('change', async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file || activeChatIndex < 0) return;
+
+            const chat = chats[activeChatIndex];
+            const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
+            const reader = new FileReader();
+
+            reader.onload = async () => {
+                const dataUrl = String(reader.result || '');
+                chat.avatar = dataUrl;
+                setAvatarContent(document.getElementById('settingsAvatar'), chat, cleanTitle);
+                renderChats();
+                avatarStatus.textContent = 'Аватар обновлён в мини-апп (локально).';
+
+                // Если подключишь эндпоинт воркера/бэкенда для смены фото в Telegram:
+                if (window.AVATAR_UPLOAD_URL) {
+                    avatarStatus.textContent = 'Отправка в Telegram...';
+                    try {
+                        const form = new FormData();
+                        form.append('chat_id', String(chat.id));
+                        form.append('photo', file);
+                        if (tg && tg.initData) {
+                            form.append('init_data', tg.initData);
+                        }
+                        const res = await fetch(window.AVATAR_UPLOAD_URL, {
+                            method: 'POST',
+                            body: form
+                        });
+                        avatarStatus.textContent = res.ok
+                            ? 'Аватар отправлен на сервер.'
+                            : 'Ошибка отправки на сервер.';
+                    } catch (_) {
+                        avatarStatus.textContent = 'Не удалось отправить на сервер.';
+                    }
+                }
+            };
+
+            reader.readAsDataURL(file);
+        });
 
         const searchInput = document.getElementById('searchInput');
         if (searchInput) {
