@@ -13,6 +13,10 @@
             min-height: 100%;
             overflow-y: auto;
             -webkit-overflow-scrolling: touch;
+            -webkit-tap-highlight-color: transparent;
+        }
+        *, *::before, *::after {
+            -webkit-tap-highlight-color: transparent;
         }
         .background {
             background-color: #1A2024;
@@ -77,6 +81,8 @@
             text-decoration: none;
             cursor: pointer;
             transition: background-color 0.15s ease;
+            user-select: none;
+            -webkit-user-select: none;
         }
         .block1:active {
             background-color: #2A3540;
@@ -105,6 +111,8 @@
             transition: background-color 0.15s ease;
             box-sizing: border-box;
             border-bottom: 1.5px solid rgba(0, 0, 0, 0.35);
+            user-select: none;
+            -webkit-user-select: none;
         }
         .chat-block:last-child {
             border-bottom: none;
@@ -173,34 +181,13 @@
         .settings-modal.is-open {
             display: block;
         }
-        .settings-top {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .settings-back {
-            background: #212A33;
-            color: #4CB2FF;
-            border: none;
-            border-radius: 10px;
-            height: 40px;
-            padding: 0 14px;
-            font-family: "Roboto", sans-serif;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .settings-back:active {
-            background: #2A3540;
-        }
         .settings-header {
             display: flex;
             align-items: center;
             gap: 14px;
-            background: #212A33;
-            border-radius: 10px;
-            padding: 14px;
-            margin-bottom: 16px;
+            background: transparent;
+            padding: 8px 4px;
+            margin-bottom: 18px;
         }
         .settings-avatar {
             width: 56px;
@@ -238,25 +225,28 @@
             font-size: 13px;
             margin-top: 3px;
         }
+        .settings-actions {
+            background: #212A33;
+            border-radius: 10px;
+            overflow: hidden;
+        }
         .avatar-btn-block {
             width: 100%;
-            background: #212A33;
+            background-color: transparent;
             border: none;
-            border-radius: 10px;
-            min-height: 54px;
-            padding: 0 16px;
+            outline: none;
+            height: 40px;
+            padding: 0;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            color: #4CB2FF;
-            font-family: "Roboto", sans-serif;
-            font-size: 16px;
-            font-weight: 500;
+            text-decoration: none;
             cursor: pointer;
             transition: background-color 0.15s ease;
+            user-select: none;
+            -webkit-user-select: none;
         }
         .avatar-btn-block:active {
-            background: #2A3540;
+            background-color: #2A3540;
         }
         .avatar-status {
             color: #8E9AA6;
@@ -294,10 +284,6 @@
     </div>
 
     <div class="settings-modal" id="settingsModal" aria-hidden="true">
-        <div class="settings-top">
-            <button type="button" class="settings-back" id="closeSettingsBtn">‹ Назад</button>
-        </div>
-
         <div class="settings-header">
             <div class="settings-avatar" id="settingsAvatar"></div>
             <div class="settings-meta">
@@ -306,10 +292,11 @@
             </div>
         </div>
 
-        <button type="button" class="avatar-btn-block" id="changeAvatarBtn">
-            <span>Поменять аватар группы</span>
-            <span class="chat-arrow">›</span>
-        </button>
+        <div class="settings-actions">
+            <button type="button" class="avatar-btn-block" id="changeAvatarBtn">
+                <div class="add1">поменять фото группы</div>
+            </button>
+        </div>
         <div class="avatar-status" id="avatarStatus"></div>
         <input type="file" id="avatarFileInput" accept="image/*" hidden>
     </div>
@@ -427,7 +414,6 @@
         }
 
         const settingsModal = document.getElementById('settingsModal');
-        const closeSettingsBtn = document.getElementById('closeSettingsBtn');
         const changeAvatarBtn = document.getElementById('changeAvatarBtn');
         const avatarFileInput = document.getElementById('avatarFileInput');
         const avatarStatus = document.getElementById('avatarStatus');
@@ -464,7 +450,6 @@
             syncBackButton();
         }
 
-        closeSettingsBtn.addEventListener('click', closeChatSettings);
         if (tg && tg.BackButton) {
             tg.BackButton.onClick(closeChatSettings);
         }
