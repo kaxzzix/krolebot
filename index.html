@@ -63,7 +63,7 @@
         }
         .chat-block {
             background-color: #212A33;
-            min-height: 41px;
+            min-height: 58px;
             padding: 8px 14px;
             border-radius: 10px;
             display: flex;
@@ -151,10 +151,7 @@
             }
         });
 
-        let chats = [
-            { id: '-1001234567890', title: 'Тест бота', avatar: '' },
-            { id: '-1009876543210', title: 'Б', avatar: '' }
-        ];
+        let chats = [];
 
         const params = new URLSearchParams(window.location.search);
         const rawChats = params.get('chats');
