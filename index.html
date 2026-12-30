@@ -169,6 +169,13 @@
             }
         });
 
+        function stripEmojis(str) {
+            return String(str || '')
+                .replace(/[\p{Extended_Pictographic}\p{Emoji_Component}\uFE0F\u200D]/gu, '')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+
         let chats = [];
 
         const params = new URLSearchParams(window.location.search);
@@ -185,16 +192,18 @@
             list.innerHTML = '';
 
             chats.forEach((chat) => {
+                const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
+
                 const block = document.createElement('div');
                 block.className = 'chat-block';
 
                 const avatar = document.createElement('div');
                 avatar.className = 'chat-avatar';
-                const fallbackLetter = (chat.title || '?').trim().slice(0, 1).toUpperCase();
+                const fallbackLetter = cleanTitle.slice(0, 1).toUpperCase() || '?';
                 if (chat.avatar) {
                     const img = document.createElement('img');
                     img.src = chat.avatar;
-                    img.alt = chat.title;
+                    img.alt = cleanTitle;
                     img.loading = 'lazy';
                     img.referrerPolicy = 'no-referrer';
                     img.onerror = () => {
@@ -210,7 +219,7 @@
 
                 const title = document.createElement('div');
                 title.className = 'chat-title';
-                title.textContent = chat.title;
+                title.textContent = cleanTitle;
 
                 const idEl = document.createElement('div');
                 idEl.className = 'chat-id';
@@ -228,7 +237,7 @@
 
                 block.addEventListener('click', () => {
                     if (tg && tg.showAlert) {
-                        tg.showAlert('Чат: ' + chat.title + '\nID: ' + chat.id);
+                        tg.showAlert('Чат: ' + cleanTitle + '\nID: ' + chat.id);
                     }
                 });
 
