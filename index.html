@@ -1,63 +1,85 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>вюбв</title>
     <style>
         .background {
             background-color: #1A2024;
+            margin: 0;
+        }
+        .block0 {
+            position: absolute;
+            background-color: #212A33;
+            inset-inline: 20px;
+            height: 45px;
+            top: 200px;
+            border-radius: 10px;
+        }
+        .text {
+            color: #ffffff;
+            position: absolute;
+            top: 270px;
+            left: 35px;
+            font-size: 25px;
+            font-family: "Roboto", sans-serif;
+            font-weight: 700;
         }
         .block1 {
-            color: #ffeaea;
+            position: absolute;
+            background-color: #212A33;
+            inset-inline: 20px;
+            height: 40px;
+            border-radius: 10px;
+            top: 310px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
         }
-    .block0 {
-    position: absolute;
-    background-color: #212A33;
-    inset-inline: 20px; 
-    height: 45px;
-    top: 200px;
-    border-radius: 10px;
-}
-.text {
-    color: #ffffff;
-    position: absolute;
-    top: 270px;
-    left: 35px;
-    font-size: 25px;
-    font-family: "Roboto";
-    font-weight: 700;
-    
-}
-.block1 {
-    position: absolute;
-    background-color: #212A33;
-    inset-inline: 20px;
-    height: 45px;
-    border-radius: 10px;
-    top: 310px;
-    
-}
-.add1 {
-color: #ffffff;
-position: relative;
-top: 12px;
-left: 60px;
-color: #4CB2FF;
-font-family: "Roboto";
-font-weight: 400
-    
-}
-
+        .block1:active {
+            background-color: #2A3540;
+        }
+        .add1 {
+            margin-left: 60px;
+            color: #4CB2FF;
+            font-family: "Roboto", sans-serif;
+            font-weight: 400;
+        }
     </style>
 </head>
 <body class="background">
     <div class="block0"></div>
     <div class="text">Мои группы</div>
-    <div class="block1">
+
+    <a
+        href="https://t.me/kaxzix_bot?startgroup=true&admin=post_messages+delete_messages+restrict_members+invite_users+pin_messages+manage_chat"
+        class="block1"
+        id="bindBtn"
+    >
         <div class="add1">привязать чат</div>
-    </div>
+    </a>
+
+    <script>
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+            tg.ready();
+            tg.expand();
+        }
+
+        const bindBtn = document.getElementById('bindBtn');
+        bindBtn.addEventListener('click', (e) => {
+            if (tg && tg.openTelegramLink) {
+                e.preventDefault();
+                tg.openTelegramLink(bindBtn.href);
+            }
+        });
+    </script>
 </body>
 </html>
