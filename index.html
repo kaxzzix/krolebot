@@ -180,13 +180,19 @@
 
                 const avatar = document.createElement('div');
                 avatar.className = 'chat-avatar';
+                const fallbackLetter = (chat.title || '?').trim().slice(0, 1).toUpperCase();
                 if (chat.avatar) {
                     const img = document.createElement('img');
                     img.src = chat.avatar;
                     img.alt = chat.title;
+                    img.loading = 'lazy';
+                    img.referrerPolicy = 'no-referrer';
+                    img.onerror = () => {
+                        avatar.textContent = fallbackLetter;
+                    };
                     avatar.appendChild(img);
                 } else {
-                    avatar.textContent = (chat.title || '?').trim().slice(0, 1).toUpperCase();
+                    avatar.textContent = fallbackLetter;
                 }
 
                 const info = document.createElement('div');
