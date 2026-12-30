@@ -263,11 +263,10 @@
             background-color: transparent;
             border: none;
             outline: none;
-            min-height: 58px;
-            padding: 8px 14px;
+            height: 40px;
+            padding: 0;
             display: flex;
             align-items: center;
-            gap: 12px;
             cursor: pointer;
             transition: background-color 0.15s ease;
             box-sizing: border-box;
@@ -282,31 +281,6 @@
         }
         .settings-menu-item:active {
             background-color: #2A3540;
-        }
-        .settings-menu-badge {
-            width: 40px;
-            height: 40px;
-            min-width: 40px;
-            border-radius: 50%;
-            background-color: #4CB2FF;
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .settings-menu-info {
-            flex: 1;
-            min-width: 0;
-        }
-        .settings-menu-title {
-            color: #ffffff;
-            font-size: 15px;
-            font-weight: 500;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .avatar-status {
             color: #8E9AA6;
@@ -361,32 +335,16 @@
         <div class="settings-menu-card">
             <div class="settings-menu-list" id="settingsMenuList">
                 <button type="button" class="settings-menu-item" data-section="info">
-                    <div class="settings-menu-badge">И</div>
-                    <div class="settings-menu-info">
-                        <div class="settings-menu-title">Инфо группы</div>
-                    </div>
-                    <div class="chat-arrow">›</div>
+                    <div class="add1">Инфо группы</div>
                 </button>
                 <button type="button" class="settings-menu-item" data-section="welcome">
-                    <div class="settings-menu-badge">П</div>
-                    <div class="settings-menu-info">
-                        <div class="settings-menu-title">Приветствие</div>
-                    </div>
-                    <div class="chat-arrow">›</div>
+                    <div class="add1">Приветствие</div>
                 </button>
                 <button type="button" class="settings-menu-item" data-section="rules">
-                    <div class="settings-menu-badge">Р</div>
-                    <div class="settings-menu-info">
-                        <div class="settings-menu-title">Правила</div>
-                    </div>
-                    <div class="chat-arrow">›</div>
+                    <div class="add1">Правила</div>
                 </button>
                 <button type="button" class="settings-menu-item" data-section="antispam">
-                    <div class="settings-menu-badge">А</div>
-                    <div class="settings-menu-info">
-                        <div class="settings-menu-title">Антиспам и лимиты</div>
-                    </div>
-                    <div class="chat-arrow">›</div>
+                    <div class="add1">Антиспам и лимиты</div>
                 </button>
             </div>
         </div>
@@ -552,7 +510,7 @@
             item.addEventListener('click', () => {
                 if (activeChatIndex < 0) return;
                 const chat = chats[activeChatIndex];
-                const label = item.querySelector('.settings-menu-title')?.textContent || '';
+                const label = item.querySelector('.add1')?.textContent || '';
                 const section = item.dataset.section || '';
                 avatarStatus.textContent = `Раздел «${label}» (${section}) для ${chat.id}`;
             });
@@ -579,7 +537,6 @@
                 renderChats();
                 avatarStatus.textContent = 'Аватар обновлён в мини-апп (локально).';
 
-                // Если подключишь эндпоинт воркера/бэкенда для смены фото в Telegram:
                 if (window.AVATAR_UPLOAD_URL) {
                     avatarStatus.textContent = 'Отправка в Telegram...';
                     try {
