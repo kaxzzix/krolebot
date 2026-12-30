@@ -2,16 +2,26 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>вюбв</title>
     <style>
+        html {
+            min-height: 100%;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
         .background {
             background-color: #1A2024;
             margin: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
+            box-sizing: border-box;
         }
         .block0 {
             position: absolute;
@@ -31,9 +41,9 @@
             font-weight: 700;
         }
         .group-list {
-            position: absolute;
-            inset-inline: 20px;
-            top: 310px;
+            position: relative;
+            margin-top: 310px;
+            margin-inline: 20px;
             margin-bottom: 24px;
             background: #212A33;
             border-radius: 10px;
