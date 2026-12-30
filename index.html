@@ -93,6 +93,14 @@
             font-family: "Roboto", sans-serif;
             font-weight: 400;
         }
+        .setting-label {
+            margin-left: 16px;
+            color: #ffffff;
+            font-family: "Roboto", sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            text-align: left;
+        }
         .chats-list {
             display: flex;
             flex-direction: column;
@@ -158,12 +166,6 @@
             font-size: 12px;
             margin-top: 2px;
         }
-        .chat-arrow {
-            color: #6B7785;
-            font-size: 20px;
-            font-family: "Roboto", sans-serif;
-            margin-left: 6px;
-        }
 
         /* Окно настроек группы */
         .settings-modal {
@@ -225,13 +227,13 @@
             font-size: 13px;
             margin-top: 3px;
         }
-        .settings-actions {
+        .settings-card {
             background: #212A33;
             border-radius: 10px;
             overflow: hidden;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
-        .avatar-btn-block {
+        .settings-row-btn {
             width: 100%;
             background-color: transparent;
             border: none;
@@ -240,49 +242,75 @@
             padding: 0;
             display: flex;
             align-items: center;
-            text-decoration: none;
             cursor: pointer;
             transition: background-color 0.15s ease;
             user-select: none;
             -webkit-user-select: none;
-        }
-        .avatar-btn-block:active {
-            background-color: #2A3540;
-        }
-        .settings-menu-card {
-            background: #212A33;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .settings-menu-list {
-            display: flex;
-            flex-direction: column;
-        }
-        .settings-menu-item {
-            width: 100%;
-            background-color: transparent;
-            border: none;
-            outline: none;
-            height: 40px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            transition: background-color 0.15s ease;
-            box-sizing: border-box;
             border-bottom: 1.5px solid rgba(0, 0, 0, 0.35);
-            user-select: none;
-            -webkit-user-select: none;
-            text-align: left;
             font-family: "Roboto", sans-serif;
         }
-        .settings-menu-item:last-child {
+        .settings-row-btn:last-child {
             border-bottom: none;
         }
-        .settings-menu-item:active {
+        .settings-row-btn:active {
             background-color: #2A3540;
         }
-        .avatar-status {
+        .welcome-editor {
+            display: none;
+            background: #212A33;
+            border-radius: 10px;
+            padding: 14px;
+            box-sizing: border-box;
+        }
+        .welcome-editor.is-open {
+            display: block;
+        }
+        .welcome-editor-title {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .welcome-textarea {
+            width: 100%;
+            min-height: 120px;
+            background: #1A2024;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-family: "Roboto", sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+            resize: vertical;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .welcome-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .welcome-save-btn,
+        .welcome-cancel-btn {
+            border: none;
+            border-radius: 8px;
+            height: 36px;
+            padding: 0 14px;
+            font-family: "Roboto", sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .welcome-save-btn {
+            background: #4CB2FF;
+            color: #10161B;
+            font-weight: 500;
+        }
+        .welcome-cancel-btn {
+            background: #2A3540;
+            color: #ffffff;
+        }
+        .status-text {
             color: #8E9AA6;
             font-size: 12px;
             margin-top: 10px;
@@ -326,30 +354,29 @@
             </div>
         </div>
 
-        <div class="settings-actions">
-            <button type="button" class="avatar-btn-block" id="changeAvatarBtn">
-                <div class="add1">поменять фото группы</div>
+        <div class="settings-card">
+            <button type="button" class="settings-row-btn" id="changeAvatarBtn">
+                <div class="setting-label">поменять фото группы</div>
+            </button>
+            <button type="button" class="settings-row-btn" id="openWelcomeBtn">
+                <div class="setting-label">Приветствие</div>
             </button>
         </div>
 
-        <div class="settings-menu-card">
-            <div class="settings-menu-list" id="settingsMenuList">
-                <button type="button" class="settings-menu-item" data-section="info">
-                    <div class="add1">Инфо группы</div>
-                </button>
-                <button type="button" class="settings-menu-item" data-section="welcome">
-                    <div class="add1">Приветствие</div>
-                </button>
-                <button type="button" class="settings-menu-item" data-section="rules">
-                    <div class="add1">Правила</div>
-                </button>
-                <button type="button" class="settings-menu-item" data-section="antispam">
-                    <div class="add1">Антиспам и лимиты</div>
-                </button>
+        <div class="welcome-editor" id="welcomeEditor">
+            <div class="welcome-editor-title">Текст приветствия</div>
+            <textarea
+                class="welcome-textarea"
+                id="welcomeTextarea"
+                placeholder="Например: Добро пожаловать, {имя}!"
+            ></textarea>
+            <div class="welcome-actions">
+                <button type="button" class="welcome-save-btn" id="saveWelcomeBtn">Сохранить</button>
+                <button type="button" class="welcome-cancel-btn" id="cancelWelcomeBtn">Закрыть</button>
             </div>
         </div>
 
-        <div class="avatar-status" id="avatarStatus"></div>
+        <div class="status-text" id="statusText"></div>
         <input type="file" id="avatarFileInput" accept="image/*" hidden>
     </div>
 
@@ -375,9 +402,26 @@
                 .trim();
         }
 
+        const WELCOME_STORAGE_KEY = 'krolebot_welcome_by_chat_v1';
+        function loadWelcomes() {
+            try {
+                return JSON.parse(localStorage.getItem(WELCOME_STORAGE_KEY) || '{}') || {};
+            } catch (_) {
+                return {};
+            }
+        }
+        function saveWelcomeLocal(chatId, text) {
+            try {
+                const map = loadWelcomes();
+                map[String(chatId)] = text;
+                localStorage.setItem(WELCOME_STORAGE_KEY, JSON.stringify(map));
+            } catch (_) {}
+        }
+
         let chats = [];
         let searchQuery = '';
         let activeChatIndex = -1;
+        let welcomeOpen = false;
 
         const params = new URLSearchParams(window.location.search);
         const rawChats = params.get('chats');
@@ -410,25 +454,20 @@
             const list = document.getElementById('chatsList');
             list.innerHTML = '';
 
-            const normalizedQuery = searchQuery.trim().toLowerCase();
-            const filteredChats = normalizedQuery
+            const q = searchQuery.trim().toLowerCase();
+            const items = q
                 ? chats
                     .map((chat, idx) => ({ chat, idx }))
                     .filter(({ chat }) => {
-                        const cleanTitle = stripEmojis(chat.title).toLowerCase();
-                        const rawTitle = String(chat.title || '').toLowerCase();
-                        const idStr = String(chat.id || '').toLowerCase();
-                        return (
-                            cleanTitle.includes(normalizedQuery) ||
-                            rawTitle.includes(normalizedQuery) ||
-                            idStr.includes(normalizedQuery)
-                        );
+                        const clean = stripEmojis(chat.title).toLowerCase();
+                        const raw = String(chat.title || '').toLowerCase();
+                        const id = String(chat.id || '').toLowerCase();
+                        return clean.includes(q) || raw.includes(q) || id.includes(q);
                     })
                 : chats.map((chat, idx) => ({ chat, idx }));
 
-            filteredChats.forEach(({ chat, idx }) => {
+            items.forEach(({ chat, idx }) => {
                 const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
-
                 const block = document.createElement('div');
                 block.className = 'chat-block';
 
@@ -447,73 +486,102 @@
                 idEl.className = 'chat-id';
                 idEl.textContent = chat.id;
 
-                const arrow = document.createElement('div');
-                arrow.className = 'chat-arrow';
-                arrow.textContent = '›';
-
                 info.appendChild(title);
                 info.appendChild(idEl);
                 block.appendChild(avatar);
                 block.appendChild(info);
-                block.appendChild(arrow);
-
-                block.addEventListener('click', () => {
-                    openChatSettings(idx);
-                });
-
+                block.addEventListener('click', () => openChatSettings(idx));
                 list.appendChild(block);
             });
         }
 
         const settingsModal = document.getElementById('settingsModal');
         const changeAvatarBtn = document.getElementById('changeAvatarBtn');
+        const openWelcomeBtn = document.getElementById('openWelcomeBtn');
         const avatarFileInput = document.getElementById('avatarFileInput');
-        const avatarStatus = document.getElementById('avatarStatus');
+        const welcomeEditor = document.getElementById('welcomeEditor');
+        const welcomeTextarea = document.getElementById('welcomeTextarea');
+        const saveWelcomeBtn = document.getElementById('saveWelcomeBtn');
+        const cancelWelcomeBtn = document.getElementById('cancelWelcomeBtn');
+        const statusText = document.getElementById('statusText');
 
         function syncBackButton() {
             if (!tg || !tg.BackButton) return;
-            if (activeChatIndex >= 0) {
-                tg.BackButton.show();
-            } else {
-                tg.BackButton.hide();
-            }
+            if (activeChatIndex >= 0 || welcomeOpen) tg.BackButton.show();
+            else tg.BackButton.hide();
         }
 
         function openChatSettings(idx) {
             const chat = chats[idx];
             if (!chat) return;
             activeChatIndex = idx;
+            welcomeOpen = false;
             const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
 
             document.getElementById('settingsTitle').textContent = cleanTitle;
             document.getElementById('settingsId').textContent = chat.id;
             setAvatarContent(document.getElementById('settingsAvatar'), chat, cleanTitle);
-            avatarStatus.textContent = '';
+            welcomeEditor.classList.remove('is-open');
+            statusText.textContent = '';
 
             settingsModal.classList.add('is-open');
             settingsModal.setAttribute('aria-hidden', 'false');
             syncBackButton();
         }
 
-        function closeChatSettings() {
+        function handleBack() {
+            if (welcomeOpen) {
+                welcomeOpen = false;
+                welcomeEditor.classList.remove('is-open');
+                syncBackButton();
+                return;
+            }
             activeChatIndex = -1;
             settingsModal.classList.remove('is-open');
             settingsModal.setAttribute('aria-hidden', 'true');
             syncBackButton();
         }
 
-        if (tg && tg.BackButton) {
-            tg.BackButton.onClick(closeChatSettings);
-        }
+        if (tg && tg.BackButton) tg.BackButton.onClick(handleBack);
 
-        document.querySelectorAll('.settings-menu-item').forEach((item) => {
-            item.addEventListener('click', () => {
-                if (activeChatIndex < 0) return;
-                const chat = chats[activeChatIndex];
-                const label = item.querySelector('.add1')?.textContent || '';
-                const section = item.dataset.section || '';
-                avatarStatus.textContent = `Раздел «${label}» (${section}) для ${chat.id}`;
-            });
+        openWelcomeBtn.addEventListener('click', () => {
+            if (activeChatIndex < 0) return;
+            const chat = chats[activeChatIndex];
+            const saved = loadWelcomes();
+            welcomeTextarea.value = saved[String(chat.id)] ?? chat.welcome ?? '';
+            welcomeOpen = true;
+            welcomeEditor.classList.add('is-open');
+            statusText.textContent = '';
+            syncBackButton();
+        });
+
+        cancelWelcomeBtn.addEventListener('click', () => {
+            welcomeOpen = false;
+            welcomeEditor.classList.remove('is-open');
+            syncBackButton();
+        });
+
+        saveWelcomeBtn.addEventListener('click', () => {
+            if (activeChatIndex < 0) return;
+            const chat = chats[activeChatIndex];
+            const text = welcomeTextarea.value.trim();
+
+            chat.welcome = text;
+            saveWelcomeLocal(chat.id, text);
+
+            if (tg && typeof tg.sendData === 'function' && tg.initDataUnsafe?.query_id == null) {
+                try {
+                    tg.sendData(JSON.stringify({
+                        action: 'save_welcome',
+                        groupId: Number(chat.id),
+                        welcome: text,
+                    }));
+                    statusText.textContent = 'Приветствие сохранено и отправлено боту.';
+                    return;
+                } catch (_) {}
+            }
+
+            statusText.textContent = 'Приветствие сохранено локально.';
         });
 
         changeAvatarBtn.addEventListener('click', () => {
@@ -522,43 +590,18 @@
             avatarFileInput.click();
         });
 
-        avatarFileInput.addEventListener('change', async (e) => {
+        avatarFileInput.addEventListener('change', (e) => {
             const file = e.target.files && e.target.files[0];
             if (!file || activeChatIndex < 0) return;
-
             const chat = chats[activeChatIndex];
             const cleanTitle = stripEmojis(chat.title) || String(chat.id || '?');
             const reader = new FileReader();
-
-            reader.onload = async () => {
-                const dataUrl = String(reader.result || '');
-                chat.avatar = dataUrl;
+            reader.onload = () => {
+                chat.avatar = String(reader.result || '');
                 setAvatarContent(document.getElementById('settingsAvatar'), chat, cleanTitle);
                 renderChats();
-                avatarStatus.textContent = 'Аватар обновлён в мини-апп (локально).';
-
-                if (window.AVATAR_UPLOAD_URL) {
-                    avatarStatus.textContent = 'Отправка в Telegram...';
-                    try {
-                        const form = new FormData();
-                        form.append('chat_id', String(chat.id));
-                        form.append('photo', file);
-                        if (tg && tg.initData) {
-                            form.append('init_data', tg.initData);
-                        }
-                        const res = await fetch(window.AVATAR_UPLOAD_URL, {
-                            method: 'POST',
-                            body: form
-                        });
-                        avatarStatus.textContent = res.ok
-                            ? 'Аватар отправлен на сервер.'
-                            : 'Ошибка отправки на сервер.';
-                    } catch (_) {
-                        avatarStatus.textContent = 'Не удалось отправить на сервер.';
-                    }
-                }
+                statusText.textContent = 'Аватар обновлён локально.';
             };
-
             reader.readAsDataURL(file);
         });
 
