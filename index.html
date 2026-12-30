@@ -52,6 +52,74 @@
             font-family: "Roboto", sans-serif;
             font-weight: 400;
         }
+        .chats-list {
+            position: absolute;
+            inset-inline: 20px;
+            top: 358px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 24px;
+        }
+        .chat-block {
+            background-color: #212A33;
+            min-height: 41px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            box-sizing: border-box;
+        }
+        .chat-block:active {
+            background-color: #2A3540;
+        }
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 50%;
+            background-color: #4CB2FF;
+            color: #ffffff;
+            font-family: "Roboto", sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .chat-info {
+            flex: 1;
+            min-width: 0;
+            font-family: "Roboto", sans-serif;
+        }
+        .chat-title {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chat-id {
+            color: #8E9AA6;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+        .chat-arrow {
+            color: #6B7785;
+            font-size: 20px;
+            font-family: "Roboto", sans-serif;
+            margin-left: 6px;
+        }
     </style>
 </head>
 <body class="background">
@@ -65,6 +133,8 @@
     >
         <div class="add1">привязать чат</div>
     </a>
+
+    <div class="chats-list" id="chatsList"></div>
 
     <script>
         const tg = window.Telegram && window.Telegram.WebApp;
@@ -80,6 +150,72 @@
                 tg.openTelegramLink(bindBtn.href);
             }
         });
+
+        let chats = [
+            { id: '-1001234567890', title: 'Тест бота', avatar: '' },
+            { id: '-1009876543210', title: 'Б', avatar: '' }
+        ];
+
+        const params = new URLSearchParams(window.location.search);
+        const rawChats = params.get('chats');
+        if (rawChats) {
+            try {
+                const parsed = JSON.parse(rawChats);
+                if (Array.isArray(parsed)) chats = parsed;
+            } catch (e) {}
+        }
+
+        function renderChats() {
+            const list = document.getElementById('chatsList');
+            list.innerHTML = '';
+
+            chats.forEach((chat) => {
+                const block = document.createElement('div');
+                block.className = 'chat-block';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'chat-avatar';
+                if (chat.avatar) {
+                    const img = document.createElement('img');
+                    img.src = chat.avatar;
+                    img.alt = chat.title;
+                    avatar.appendChild(img);
+                } else {
+                    avatar.textContent = (chat.title || '?').trim().slice(0, 1).toUpperCase();
+                }
+
+                const info = document.createElement('div');
+                info.className = 'chat-info';
+
+                const title = document.createElement('div');
+                title.className = 'chat-title';
+                title.textContent = chat.title;
+
+                const idEl = document.createElement('div');
+                idEl.className = 'chat-id';
+                idEl.textContent = chat.id;
+
+                const arrow = document.createElement('div');
+                arrow.className = 'chat-arrow';
+                arrow.textContent = '›';
+
+                info.appendChild(title);
+                info.appendChild(idEl);
+                block.appendChild(avatar);
+                block.appendChild(info);
+                block.appendChild(arrow);
+
+                block.addEventListener('click', () => {
+                    if (tg && tg.showAlert) {
+                        tg.showAlert('Чат: ' + chat.title + '\nID: ' + chat.id);
+                    }
+                });
+
+                list.appendChild(block);
+            });
+        }
+
+        renderChats();
     </script>
 </body>
 </html>
