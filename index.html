@@ -30,13 +30,18 @@
             font-family: "Roboto", sans-serif;
             font-weight: 700;
         }
-        .block1 {
+        .group-list {
             position: absolute;
-            background-color: #212A33;
             inset-inline: 20px;
-            height: 40px;
-            border-radius: 10px;
             top: 310px;
+            margin-bottom: 24px;
+            background: #212A33;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .block1 {
+            background-color: transparent;
+            height: 40px;
             display: flex;
             align-items: center;
             text-decoration: none;
@@ -53,25 +58,26 @@
             font-weight: 400;
         }
         .chats-list {
-            position: absolute;
-            inset-inline: 20px;
-            top: 358px;
             display: flex;
             flex-direction: column;
-            gap: 8px;
-            padding-bottom: 24px;
+        }
+        .chats-list:not(:empty) {
+            border-top: 0.5px solid rgba(0, 0, 0, 0.35);
         }
         .chat-block {
-            background-color: #212A33;
+            background-color: transparent;
             min-height: 58px;
             padding: 8px 14px;
-            border-radius: 10px;
             display: flex;
             align-items: center;
             gap: 12px;
             cursor: pointer;
             transition: background-color 0.15s ease;
             box-sizing: border-box;
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.35);
+        }
+        .chat-block:last-child {
+            border-bottom: none;
         }
         .chat-block:active {
             background-color: #2A3540;
@@ -126,15 +132,17 @@
     <div class="block0"></div>
     <div class="text">Мои группы</div>
 
-    <a
-        href="https://t.me/kaxzix_bot?startgroup=true&admin=post_messages+delete_messages+restrict_members+invite_users+pin_messages+manage_chat"
-        class="block1"
-        id="bindBtn"
-    >
-        <div class="add1">привязать чат</div>
-    </a>
+    <div class="group-list">
+        <a
+            href="https://t.me/kaxzix_bot?startgroup=true&admin=post_messages+delete_messages+restrict_members+invite_users+pin_messages+manage_chat"
+            class="block1"
+            id="bindBtn"
+        >
+            <div class="add1">привязать чат</div>
+        </a>
 
-    <div class="chats-list" id="chatsList"></div>
+        <div class="chats-list" id="chatsList"></div>
+    </div>
 
     <script>
         const tg = window.Telegram && window.Telegram.WebApp;
